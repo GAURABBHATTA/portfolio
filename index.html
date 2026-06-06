@@ -354,41 +354,144 @@ nav {
 .dtag:hover { background:rgba(37,84,232,0.12); border-color:var(--blue); box-shadow:0 2px 8px rgba(37,84,232,0.12) }
 
 /* ══ PROJECTS ══ */
-.proj-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:1.8rem }
+.proj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
 .pcard {
-  background:var(--white); border-radius:var(--r);
-  box-shadow:var(--shadow-sm);
-  border:1px solid rgba(0,0,0,0.05);
-  overflow:hidden; position:relative;
-  transition:box-shadow .25s, transform .25s;
+  background: var(--white);
+  border-radius: calc(var(--r) * 1.3);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0,0,0,0.06);
+  overflow: hidden; position: relative;
+  transition: box-shadow .3s, transform .3s;
+  display: flex; flex-direction: column;
 }
-.pcard:hover { box-shadow:var(--shadow-lg); transform:translateY(-6px) }
-.pcard-stripe {
-  height:3px;
-  background:linear-gradient(90deg,var(--blue),var(--blue-light));
-  transform:scaleX(0); transform-origin:left;
-  transition:transform .3s ease;
+.pcard:hover { box-shadow: var(--shadow-lg); transform: translateY(-8px) }
+.pcard::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--blue-light));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .35s ease; z-index: 3;
 }
-.pcard:hover .pcard-stripe { transform:scaleX(1) }
-.pcard-body { padding:2rem }
+.pcard:hover::before { transform: scaleX(1) }
+
+/* Browser mockup */
+.pcard-preview {
+  position: relative; height: 200px;
+  overflow: hidden; background: var(--bg3);
+}
+.pcard-browser {
+  position: absolute; top: 0; left: 0; right: 0;
+  background: #e8e4de; padding: 0.55rem 0.9rem;
+  display: flex; align-items: center; gap: 0.45rem;
+  border-bottom: 1px solid rgba(0,0,0,0.08); z-index: 2;
+}
+.pcard-dots { display: flex; gap: 5px }
+.pcard-dot { width: 10px; height: 10px; border-radius: 50% }
+.pcd-r{background:#ff5f57} .pcd-y{background:#ffbd2e} .pcd-g{background:#27c93f}
+.pcard-urlbar {
+  flex: 1; height: 20px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 4px; border: 1px solid rgba(0,0,0,0.1);
+  display: flex; align-items: center; padding: 0 0.5rem;
+  font-family: 'DM Mono', monospace; font-size: 0.56rem;
+  color: var(--ink-muted); letter-spacing: 0.02em;
+  overflow: hidden; white-space: nowrap;
+}
+.pcard-canvas { position: absolute; top: 34px; left: 0; right: 0; bottom: 0; }
+
+/* Portfolio preview */
+.preview-portfolio { background: #f7f5f0 }
+.preview-portfolio .pcard-canvas {
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.2rem 1.5rem; gap: 1rem;
+}
+.pp-left { flex: 1; display: flex; flex-direction: column; gap: 0.5rem }
+.pp-badge { width: 70px; height: 10px; background: rgba(37,84,232,0.15); border-radius: 20px }
+.pp-name { width: 110px; height: 22px; background: linear-gradient(135deg,#111118,#2d2d38); border-radius: 4px }
+.pp-sub { width: 85px; height: 10px; background: rgba(217,119,6,0.3); border-radius: 20px }
+.pp-body { display: flex; flex-direction: column; gap: 5px; margin-top: 4px }
+.pp-line { height: 7px; background: rgba(0,0,0,0.1); border-radius: 4px }
+.pp-btns { display: flex; gap: 6px; margin-top: 4px }
+.pp-btn1 { width: 50px; height: 14px; background: #2554e8; border-radius: 3px }
+.pp-btn2 { width: 42px; height: 14px; background: transparent; border: 1.5px solid rgba(0,0,0,0.15); border-radius: 3px }
+.pp-right { width: 80px; height: 100px; position: relative }
+
+/* Habit tracker preview */
+.preview-habit { background: #f7f5f0 }
+.preview-habit .pcard-canvas { padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: 0.7rem }
+.ph-header { display: flex; align-items: center; justify-content: space-between }
+.ph-title { width: 80px; height: 11px; background: #111118; border-radius: 4px; opacity: 0.7 }
+.ph-streak {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: 'DM Mono', monospace; font-size: 0.55rem;
+  color: var(--amber); background: var(--amber-bg);
+  padding: 2px 7px; border-radius: 20px; font-weight: 600;
+}
+.ph-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px }
+.ph-day { aspect-ratio:1; border-radius: 4px; background: var(--bg3) }
+.ph-day.done { background: var(--blue) }
+.ph-day.done-l { background: rgba(37,84,232,0.35) }
+.ph-day.done-ll { background: rgba(37,84,232,0.15) }
+.ph-habits { display: flex; flex-direction: column; gap: 5px }
+.ph-row {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg2); border-radius: 6px; padding: 5px 8px;
+}
+.ph-check { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,0.15); flex-shrink: 0 }
+.ph-check.ticked { background: var(--blue); border-color: var(--blue) }
+.ph-hname { height: 7px; background: rgba(0,0,0,0.15); border-radius: 4px; flex: 1 }
+.ph-pct { font-family:'DM Mono',monospace; font-size:0.5rem; color:var(--blue); font-weight:600 }
+
+/* Card body */
+.pcard-body { padding: 1.8rem 2rem 2rem; flex: 1; display: flex; flex-direction: column }
+.pcard-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
 .pcard-num {
-  font-family:'DM Mono',monospace; font-size:0.65rem;
-  color:var(--blue-light); letter-spacing:0.15em;
-  text-transform:uppercase; margin-bottom:0.9rem;
+  font-family: 'DM Mono', monospace; font-size: 0.62rem;
+  color: var(--blue-light); letter-spacing: 0.15em; text-transform: uppercase;
+}
+.pcard-status {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-family: 'DM Mono', monospace; font-size: 0.6rem;
+  color: #16a34a; background: rgba(22,163,74,0.09);
+  border: 1px solid rgba(22,163,74,0.2);
+  padding: 0.2rem 0.6rem; border-radius: 2rem; letter-spacing: 0.05em;
+}
+.pcard-status-dot {
+  width: 5px; height: 5px; border-radius: 50%; background: #16a34a;
+  animation: livepulse 2.2s ease infinite;
 }
 .pcard h3 {
-  font-family:'Fraunces',serif; font-weight:700;
-  font-size:1.35rem; letter-spacing:-0.02em;
-  color:var(--ink); margin-bottom:0.7rem;
+  font-family: 'Fraunces', serif; font-weight: 700;
+  font-size: 1.4rem; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 0.6rem; line-height: 1.2;
 }
-.pcard p { font-size:0.97rem; color:var(--ink3); line-height:1.82; margin-bottom:1.4rem }
-.ptags { display:flex; flex-wrap:wrap; gap:0.5rem }
+.pcard p { font-size: 0.95rem; color: var(--ink3); line-height: 1.85; margin-bottom: 1.4rem; flex: 1 }
+.pcard-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.8rem;
+}
+.ptags { display: flex; flex-wrap: wrap; gap: 0.45rem }
 .ptag {
-  font-family:'DM Mono',monospace; font-size:0.68rem;
-  padding:0.2rem 0.6rem;
-  background:var(--blue-bg); border:1px solid var(--blue-bdr);
-  color:var(--blue); border-radius:0.25rem;
+  font-family: 'DM Mono', monospace; font-size: 0.65rem;
+  padding: 0.22rem 0.65rem;
+  background: var(--blue-bg); border: 1px solid var(--blue-bdr);
+  color: var(--blue); border-radius: 0.3rem; letter-spacing: 0.03em;
 }
+.pcard-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: 'DM Mono', monospace; font-size: 0.68rem;
+  color: var(--ink-muted); text-decoration: none; letter-spacing: 0.04em;
+  transition: color .2s; white-space: nowrap;
+}
+.pcard-link svg { width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0 }
+.pcard-link:hover { color: var(--blue) }
 
 /* ══ DESIGN ══ */
 .design-lead {
@@ -566,6 +669,7 @@ footer {
   .proj-grid{grid-template-columns:1fr}
   .pcard-body{padding:1.5rem}
   .pcard h3{font-size:1.15rem}
+  .pcard-preview{height:170px}
 
   /* Design cards */
   .dcards{grid-template-columns:1fr;gap:1rem}
@@ -761,24 +865,124 @@ footer {
   <div class="eyebrow rv d1"><span></span>What I've Built</div>
   <h2 class="sec-h rv d2">My <em>Projects</em></h2>
   <div class="proj-grid">
+
+    <!-- Project 01 — Personal Portfolio -->
     <div class="pcard rv d2">
-      <div class="pcard-stripe"></div>
+      <div class="pcard-preview preview-portfolio">
+        <div class="pcard-browser">
+          <div class="pcard-dots">
+            <div class="pcard-dot pcd-r"></div>
+            <div class="pcard-dot pcd-y"></div>
+            <div class="pcard-dot pcd-g"></div>
+          </div>
+          <div class="pcard-urlbar">gaurab.dev</div>
+        </div>
+        <div class="pcard-canvas">
+          <div class="pp-left">
+            <div class="pp-badge"></div>
+            <div class="pp-name"></div>
+            <div class="pp-sub"></div>
+            <div class="pp-body">
+              <div class="pp-line" style="width:90%"></div>
+              <div class="pp-line" style="width:75%"></div>
+              <div class="pp-line" style="width:60%"></div>
+            </div>
+            <div class="pp-btns">
+              <div class="pp-btn1"></div>
+              <div class="pp-btn2"></div>
+            </div>
+          </div>
+          <div class="pp-right">
+            <canvas id="miniCanvas" width="80" height="100" style="opacity:0.7"></canvas>
+          </div>
+        </div>
+      </div>
       <div class="pcard-body">
-        <div class="pcard-num">Project — 01</div>
-        <h3>Your Project Title</h3>
-        <p>Describe what this project does, the problem it solves, and what you learned building it. Replace this with your real project — university assignments count too!</p>
-        <div class="ptags"><span class="ptag">Python</span><span class="ptag">HTML</span><span class="ptag">CSS</span></div>
+        <div class="pcard-meta">
+          <div class="pcard-num">Project — 01</div>
+          <div class="pcard-status"><span class="pcard-status-dot"></span>Live</div>
+        </div>
+        <h3>Personal Portfolio Website</h3>
+        <p>Designed and built entirely from scratch — this portfolio showcases my dual identity as a developer and visual designer. Features a custom WebGL-style canvas animation, smooth scroll-reveal system, animated skill bars, and a fully responsive mobile layout. Every detail was crafted intentionally, from the custom cursor to the typography pairing.</p>
+        <div class="pcard-footer">
+          <div class="ptags">
+            <span class="ptag">HTML</span>
+            <span class="ptag">CSS</span>
+            <span class="ptag">JavaScript</span>
+            <span class="ptag">Canvas API</span>
+          </div>
+          <a href="#" class="pcard-link">
+            View source
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
       </div>
     </div>
+
+    <!-- Project 02 — Habit Tracker -->
     <div class="pcard rv d3">
-      <div class="pcard-stripe"></div>
+      <div class="pcard-preview preview-habit">
+        <div class="pcard-browser">
+          <div class="pcard-dots">
+            <div class="pcard-dot pcd-r"></div>
+            <div class="pcard-dot pcd-y"></div>
+            <div class="pcard-dot pcd-g"></div>
+          </div>
+          <div class="pcard-urlbar">habit-tracker.app</div>
+        </div>
+        <div class="pcard-canvas">
+          <div class="ph-header">
+            <div class="ph-title"></div>
+            <div class="ph-streak">🔥 12-day streak</div>
+          </div>
+          <div class="ph-grid">
+            <div class="ph-day done-ll"></div><div class="ph-day done-l"></div><div class="ph-day done"></div>
+            <div class="ph-day done"></div><div class="ph-day done"></div><div class="ph-day done"></div>
+            <div class="ph-day done"></div><div class="ph-day done-ll"></div><div class="ph-day done-l"></div>
+            <div class="ph-day done"></div><div class="ph-day done"></div><div class="ph-day done"></div>
+            <div class="ph-day done"></div><div class="ph-day"></div>
+          </div>
+          <div class="ph-habits">
+            <div class="ph-row">
+              <div class="ph-check ticked"></div>
+              <div class="ph-hname" style="width:55%"></div>
+              <div class="ph-pct">100%</div>
+            </div>
+            <div class="ph-row">
+              <div class="ph-check ticked"></div>
+              <div class="ph-hname" style="width:45%"></div>
+              <div class="ph-pct">85%</div>
+            </div>
+            <div class="ph-row">
+              <div class="ph-check"></div>
+              <div class="ph-hname" style="width:60%"></div>
+              <div class="ph-pct">70%</div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="pcard-body">
-        <div class="pcard-num">Project — 02</div>
-        <h3>Your Project Title</h3>
-        <p>Describe what this project does, the problem it solves, and what you learned. Replace with your real project details when ready to share.</p>
-        <div class="ptags"><span class="ptag">C++</span><span class="ptag">JavaScript</span></div>
+        <div class="pcard-meta">
+          <div class="pcard-num">Project — 02</div>
+          <div class="pcard-status"><span class="pcard-status-dot"></span>Live</div>
+        </div>
+        <h3>Habit Tracker App</h3>
+        <p>A clean, focused habit-tracking application built to help users build consistent daily routines. Supports custom habit creation, daily check-ins, streak tracking, and a 7-day heatmap to visualize consistency over time. Designed with a minimalist UI so the focus stays on the habits — not the app itself.</p>
+        <div class="pcard-footer">
+          <div class="ptags">
+            <span class="ptag">Python</span>
+            <span class="ptag">JavaScript</span>
+            <span class="ptag">HTML</span>
+            <span class="ptag">CSS</span>
+          </div>
+          <a href="#" class="pcard-link">
+            View source
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
       </div>
     </div>
+
   </div>
 </section>
 
@@ -1018,7 +1222,42 @@ const io = new IntersectionObserver(entries => {
 }, {threshold:0.1});
 rvEls.forEach(el => io.observe(el));
 
-/* ══ SKILL BARS ══ */
+/* ══ MINI CANVAS for portfolio preview ══ */
+(function(){
+  const c = document.getElementById('miniCanvas');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const pts = Array.from({length:18}, () => ({
+    x: Math.random()*W, y: Math.random()*H,
+    vx:(Math.random()-.5)*0.4, vy:(Math.random()-.5)*0.4,
+  }));
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++){
+      pts[i].x+=pts[i].vx; pts[i].y+=pts[i].vy;
+      if(pts[i].x<0||pts[i].x>W) pts[i].vx*=-1;
+      if(pts[i].y<0||pts[i].y>H) pts[i].vy*=-1;
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<40){
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x,pts[i].y);
+          ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle=`rgba(37,84,232,${(1-d/40)*0.5})`;
+          ctx.lineWidth=0.8; ctx.stroke();
+        }
+      }
+      ctx.beginPath(); ctx.arc(pts[i].x,pts[i].y,1.5,0,Math.PI*2);
+      ctx.fillStyle='rgba(37,84,232,0.6)'; ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+
 const bars = document.querySelectorAll('.bar-fg');
 const bo = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); bo.unobserve(e.target) } });
